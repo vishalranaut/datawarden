@@ -1,0 +1,4 @@
+services:
+  datawarden:
+    build: .
+    command: ["demo"]

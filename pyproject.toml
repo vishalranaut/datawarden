@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datawarden"
+version = "0.1.0"
+description = "Streaming data quality and distribution-drift engine using single-pass probabilistic sketches."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+datawarden = "datawarden.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
