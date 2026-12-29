@@ -58,19 +58,19 @@ def ks_statistic(reference: list[float], current: list[float]) -> float:
     """Two-sample Kolmogorov-Smirnov supremum distance D in [0, 1]."""
     if not reference or not current:
         raise ValueError("Samples must be non-empty")
+    if any(math.isnan(v) for sample in (reference, current) for v in sample):
+        raise ValueError("Samples must not contain NaN")
     a = sorted(reference)
     b = sorted(current)
     n, m = len(a), len(b)
     i = j = 0
     max_d = 0.0
     while i < n and j < m:
-        if a[i] <= b[j]:
-            v = a[i]
-            while i < n and a[i] == v:
-                i += 1
-        else:
-            v = b[j]
-            while j < m and b[j] == v:
-                j += 1
+        # Evaluate both empirical CDFs at the same point, including all ties.
+        v = min(a[i], b[j])
+        while i < n and a[i] == v:
+            i += 1
+        while j < m and b[j] == v:
+            j += 1
         max_d = max(max_d, abs(i / n - j / m))
     return max_d
